@@ -29,7 +29,9 @@ jobs:
               gitRepositoryDto: {gitPlatform:"GITHUB", name:$name, url:$url, token:$token},
               pullRequestDto: {author:$author, title:$title, gitPlatformId:($pr|tonumber),
                                date:(now|floor), branch:$branch, commitSha:$sha},
-              yamlContent: $yaml}' \
-          | curl -fsS -X POST "$URL/webhook" \
-              -H 'Content-Type: application/json' \
-              -H "X-ReviewBot-Secret: $SECRET" -d @-
+              yamlContent: $yaml
+            }' |
+          curl -fsS -X POST "${URL%/}/webhook" \
+            -H 'Content-Type: application/json' \
+            -H "X-ReviewBot-Secret: $SECRET" \
+            -d @-
